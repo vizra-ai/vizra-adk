@@ -166,6 +166,38 @@ Direct database access for queries and data manipulation.
 - `list_tables` - List all tables
 - `get_schema` - Get database schema
 
+### Floo Server
+
+Build and run production web apps with your agent: hosting, Postgres, auth, scheduled jobs and storage, managed through MCP. Floo is a remote MCP server, so there is nothing to install locally. Add your Floo API key to `.env` as `FLOO_KEY`, then configure the HTTP transport:
+
+<CardGroup cols={2}>
+  <Card title="Installation">
+    ```bash
+    # No local install: Floo runs remotely.
+    # Set your Floo API key in .env:
+    FLOO_KEY=your_floo_api_key_here
+    ```
+  </Card>
+  <Card title="Configuration">
+    ```php
+    'floo' => [
+        'transport' => 'http',
+        'url' => 'https://api.getfloo.com/mcp',
+        'api_key' => env('FLOO_KEY'),
+        'enabled' => !empty(env('FLOO_KEY')),
+    ],
+    ```
+  </Card>
+</CardGroup>
+
+Then add `'floo'` to your agent's `$mcpServers` array. The `api_key` is sent as an `Authorization: Bearer` header, which is how the Floo MCP server authenticates API keys. See the [Floo MCP documentation](https://getfloo.com/docs/guides/mcp) for setup details.
+
+**Available Tools:**
+- Deploy and manage production web apps
+- Provision and query managed Postgres databases
+- Manage auth, scheduled jobs, file storage, and secrets
+- Read app logs and deployment status
+
 ## Advanced Configuration
 
 ### Transport Types
